@@ -19,6 +19,7 @@ Learning: Claude Code 101 (Outskill)
 
 ## Portfolio
 
+- [Super Amal Biscuits — Growth Plan](portfolio/super-amal-biscuits-growth/README.md) — 30-day digital marketing plan for a biscuits factory
 - [SEO Content Playbook](portfolio/seo-content-playbook/README.md) — 4-week SEO plan + sample articles
 - [Social + Brand Calendar](portfolio/social-brand-calendar/README.md) — 30-day brand + social system
 - [AI Marketing Assistant](portfolio/ai-marketing-assistant/README.md) — Claude Code workflow for marketing copy
