@@ -28,6 +28,7 @@ Demo growth plan for a biscuits factory brand. Built as a portfolio case study y
 | Week 4 | Proof | Best Reel repost, retailer shout-out, best-seller highlight | Review: enquiries, follows, shop orders |
 
 Full calendar: see `30-day-calendar.md`.
+Ready-to-shoot factory Reels: see `bts-reels-scripts.md` (8 scripts, 2x/week, phone-only).
 
 ## Channels (start small)
 
