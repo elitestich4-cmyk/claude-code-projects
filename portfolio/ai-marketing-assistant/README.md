@@ -1,20 +1,32 @@
-# AI Marketing Assistant (Claude Code)
+# AI Marketing Assistant — Complete Digital Marketing System
 
-A tiny Claude Code-powered helper that drafts marketing copy and checks it against a brand checklist.
+One project covering complete digital marketing for a small business like Super Amal.
 
-## Why this project
-Combines your Claude Code in Action training with digital marketing — fits Digital Marketing & AI / AI-native marketing roles and shows automation skill.
+## Modules
+1. Content: captions, reels scripts, post ideas
+2. SEO: keywords, blog outlines, product descriptions
+3. Social calendar: 30-day plan, hooks, CTAs
+4. Customer replies: shop enquiries, WhatsApp/DM templates
+5. Analytics: weekly tracker, what to post next
 
-## What to build
-- Prompt templates: ad hook, product description, email subject, social caption
-- Brand checklist: 5 must-haves (audience, benefit, CTA, tone, length)
-- Small demo: input topic → Claude draft → checklist pass/fail → final copy
-- Usage log: which prompt worked best and why
+## How "training" works here (realistic)
+We do NOT train a giant model from scratch. We use a ready model + your examples:
+- Tiny data: your best captions, ads, replies (20-50 examples)
+- Fine-tune small model OR use prompt templates with your brand voice
+- Test on laptop / free Colab, save code here for portfolio
 
-## How to demo it
-- Screen recording or 3-step transcript: prompt → draft → final
-- Show one marketing task done in under 2 minutes with Claude Code
-- Portfolio link: "AI marketing workflow I built with Claude Code"
+## Run it now (no API key)
+```bash
+python3 scripts/generate.py --topic "fresh dough" --type caption
+python3 scripts/generate.py --topic "tea time biscuits" --type reel
+python3 scripts/generate.py --topic "Super Amal biscuits" --type seo
+```
 
-## Tools to use
-Claude Code in this repo. Keep the working files here — even a simple markdown + script is enough to start.
+## Folder
+- `data/training-example.jsonl` — format for your real data
+- `prompt-templates.md` — Hinglish/English brand templates
+- `scripts/generate.py` — works today, upgrade to API later
+- `TRAINING-GUIDE.md` — Colab fine-tune steps
+
+## Next: add your data
+Paste 20-50 of YOUR captions/posts/ads into data/. That is the training data.
