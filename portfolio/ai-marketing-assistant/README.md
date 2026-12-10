@@ -30,3 +30,7 @@ python3 scripts/generate.py --topic "Super Amal biscuits" --type seo
 
 ## Next: add your data
 Paste 20-50 of YOUR captions/posts/ads into data/. That is the training data.
+
+## Demo data note
+`data/training-example.jsonl` me 30 demo examples hain (Super Amal style) taaki kaam shuru ho sake.
+Yeh tumhara real data nahi hai — real captions daaloge to model behtar hoga. Seedha Colab me `train.ipynb` run karo.
