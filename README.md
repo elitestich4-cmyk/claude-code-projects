@@ -19,7 +19,11 @@ Learning: Claude Code 101 (Outskill)
 
 ## Portfolio
 
-_Your finished projects will be listed here. Start with one — link it in your Internshala / resume._
+- [SEO Content Playbook](portfolio/seo-content-playbook/README.md) — 4-week SEO plan + sample articles
+- [Social + Brand Calendar](portfolio/social-brand-calendar/README.md) — 30-day brand + social system
+- [AI Marketing Assistant](portfolio/ai-marketing-assistant/README.md) — Claude Code workflow for marketing copy
+
+Link the finished one in your Internshala / resume.
 
 ## Tips
 
