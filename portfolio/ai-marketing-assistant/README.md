@@ -13,6 +13,9 @@ VYOMRIX DIGITAL agency ke liye AI model Angel: chota budget dene wale local busi
 ## Model kya karta hai (15 services, Reel + Ads focus)
 SEO, Local SEO + Google Business Profile, Google Ads, Meta Ads, Social Media, Reels/Video, Content & Copywriting, Email Marketing, WhatsApp/CRM, Influencer Marketing, Branding, Web/Software content, Analytics & Reporting, Review Management, Landing Pages/CRO.
 
+
+**Pehla trial free:** Client apne business ki details dega (business, city, offer), Angel draft dega (Reel script + caption + ad copy), tum approve karke post/ads run karoge. Trial demo dekho: `TRIAL-DEMO.md`. Colab GPU training abhi user karega — trial local free test hai, bina API key.
+
 ## Run it now (no API key)
 ```bash
 python3 scripts/generate.py --topic "bakery in your city" --type reel
@@ -32,6 +35,7 @@ python3 scripts/generate.py --topic "price enquiry" --type reply
 - `scripts/generate.py` — bina API ke aaj chalne wala generator
 - `TRAINING-GUIDE.md` — Colab T4 step-by-step (Angel adapter: angel-vyomrix-adapter)
 - `train.ipynb` — Colab notebook (Qwen2.5-1.5B-Instruct + LoRA)
+- `TRIAL-DEMO.md` — free trial demo (bakery, Reel + caption + Ad)
 - `CLIENT-PITCH.md` — client proposal template
 - `DAILY-WORK.md` — roz ka workflow
 

@@ -51,6 +51,9 @@ Reel + Ads hi VYOMRIX DIGITAL ka pehla product hai: local shop/cafe/coaching ko 
 14. Reputation / Review Management — review reply drafts
 15. Landing Pages & CRO — headline, section order, CTA suggestion
 
+
+**Pehla trial free:** Client apne business ki details dega (business, city, offer), Angel draft dega (Reel script + caption + ad copy), tum approve karke post/ads run karoge. Trial demo dekho: `TRIAL-DEMO.md`. Colab GPU training abhi user karega — trial local free test hai, bina API key.
+
 ## Limits (yeh Angel nahi karega)
 - Post ya send nahi karega — har draft human approval ke baad jayega.
 - Ad account me khud paisa nahi lagayega — ads run karna tumhara kaam hai.

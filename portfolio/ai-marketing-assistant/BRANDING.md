@@ -14,6 +14,9 @@ Chota budget dene wale local businesses — local shops, cafes, coaching — apn
 
 **Starter entry price:** Placeholder — `Rs [final price user dega]`. Website packages (Starter / Growth / Scale) ke alawa ye chota-budget entry price final tum likhoge.
 
+
+**Pehla trial free:** Client apne business ki details dega (business, city, offer), Angel draft dega (Reel script + caption + ad copy), tum approve karke post/ads run karoge. Trial demo dekho: `TRIAL-DEMO.md`. Colab GPU training abhi user karega — trial local free test hai, bina API key.
+
 ## Complete services (website ke hisab se, Reel + Ads pehla product)
 1. SEO (on-page, off-page, technical)
 2. Local SEO + Google Business Profile
