@@ -8,7 +8,7 @@ p = argparse.ArgumentParser(description="Vyomrix Digital content generator (temp
 p.add_argument("--topic", required=True, help="client/business topic, e.g. 'bakery in Lucknow'")
 p.add_argument("--type", default="caption", choices=[
     "caption", "reel", "seo", "ad", "email", "whatsapp", "report",
-    "landing", "proposal", "reply", "content", "calendar", "review", "gbp",
+    "landing", "proposal", "reply", "content", "calendar", "review", "gbp", "video",
 ], help="draft type")
 a = p.parse_args()
 t = a.topic.strip()
@@ -99,10 +99,25 @@ def gbp():
             f"Offer + timing + CTA: 'Abhi call karo'. Photo: real shop/product ki.\n"
             f"Har hafte 1 post, har review ka reply 24 ghante me.")
 
+
+def video():
+    return (f"Hook (0-3s): '{t} — ye try kiya aapne?' close-up\n"
+            f"Shot list (3 scenes, 9:16): 1) Mixing 2) Baking 3) Packing\n"
+            f"--- Image-to-Video (Angel images -> Hailuo/Luma video) ---\n"
+            f"Image 1 prompt: close-up of {t}, realistic photo, bright light, vertical 9:16\n"
+            f"Image 2 prompt: {t} close-up, golden, realistic photo, vertical 9:16\n"
+            f"Image 3 prompt: {t} final product packing, realistic photo, vertical 9:16\n"
+            f"Hailuo/Luma motion prompt 1: smooth motion, slow zoom in, realistic, 9:16, 5 sec\n"
+            f"Hailuo/Luma motion prompt 2: steam / movement, camera push, realistic, 9:16, 5 sec\n"
+            f"Hailuo/Luma motion prompt 3: fast packing movement, bright light, 9:16, 5 sec\n"
+            f"Caption + CTA: DM karo 'ORDER' | {BRAND}\n"
+            f"Hashtags: #VyomrixDigital #ReelsIndia #LocalBusiness #GrowOnline\n"
+            f"Full flow: VIDEO-GUIDE.md dekho (Hailuo primary, Luma/Pika backup)")
+
 handlers = {"caption": caption, "reel": reel, "seo": seo, "ad": ad, "email": email,
             "whatsapp": whatsapp, "report": report, "landing": landing,
             "proposal": proposal, "reply": reply, "content": content,
-            "calendar": calendar, "review": review, "gbp": gbp}
+            "calendar": calendar, "review": review, "gbp": gbp, "video": video}
 
 print(f"--- Angel draft ({a.type}) — {BRAND} ---")
 print(handlers[a.type]())

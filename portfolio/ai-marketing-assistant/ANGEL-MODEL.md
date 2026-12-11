@@ -54,6 +54,17 @@ Reel + Ads hi VYOMRIX DIGITAL ka pehla product hai: local shop/cafe/coaching ko 
 
 **Pehla trial free:** Client apne business ki details dega (business, city, offer), Angel draft dega (Reel script + caption + ad copy), tum approve karke post/ads run karoge. Trial demo dekho: `TRIAL-DEMO.md`. Colab GPU training abhi user karega — trial local free test hai, bina API key.
 
+
+## Video flow (Image-to-Video) — Super Fast Free Models
+Angel script banayega -> Hailuo se video banega -> client ko delivery (approve ke baad).
+
+1. **Angel images + prompts:** `python3 scripts/generate.py --topic "biscuits making" --type video` se 3 image prompts + 3 motion prompts milenge. Image gen tool se photos banao (Mixing / Baking / Packing).
+2. **Image-to-Video (Hailuo/Luma):** Hailuo (MiniMax) primary — sabse fast, free credits. Luma Dream Machine, Pika, Kling backup. Image upload karo, motion prompt paste karo, 9:16 ratio, 5-10 sec, generate. 1-3 min me video ready.
+3. **Join + Deliver:** CapCut free me teeno clips join karo + text lagao + client ko bhejo. Pehla trial free, bad me VYOMRIX DIGITAL Starter package.
+
+Full guide: `VIDEO-GUIDE.md`
+
+
 ## Limits (yeh Angel nahi karega)
 - Post ya send nahi karega — har draft human approval ke baad jayega.
 - Ad account me khud paisa nahi lagayega — ads run karna tumhara kaam hai.
