@@ -1,21 +1,138 @@
 #!/usr/bin/env python3
 """Angel (VYOMRIX DIGITAL) template generator — works today without API key.
 Angel draft banata hai, tum approve karo. Fine-tune ke liye train.ipynb dekho. Base: Qwen/Qwen2.5-1.5B-Instruct, adapter angel-vyomrix-adapter.
+
+Upgrades:
+- --type seo full SEO plan: meta title, meta description, keyword cluster, H1-H3, 150-word intro,
+  FAQ 5, internal linking, GBP checklist, 30-day SEO checklist.
+- --command "seo likho bakery ke liye" free-text command parse karke type+topic nikalo.
+- --llm groq|openai|off : free API se real AI text laaye (API key env se, bina key ke template fallback).
 """
-import argparse
+import argparse, os, re, json, sys, urllib.request, urllib.error
 
 p = argparse.ArgumentParser(description="Vyomrix Digital content generator (template draft)")
-p.add_argument("--topic", required=True, help="client/business topic, e.g. 'bakery in Lucknow'")
+p.add_argument("--topic", required=False, default="", help="client/business topic, e.g. 'bakery in Lucknow'")
 p.add_argument("--type", default="caption", choices=[
     "caption", "reel", "seo", "ad", "email", "whatsapp", "report",
     "landing", "proposal", "reply", "content", "calendar", "review", "gbp", "video",
 ], help="draft type")
+p.add_argument("--command", required=False, default="", help="free-text command e.g. 'seo likho bakery ke liye'")
+p.add_argument("--llm", default="off", help="groq / openai / off (env: GROQ_API_KEY / OPENAI_API_KEY)")
 a = p.parse_args()
-t = a.topic.strip()
+
 BRAND = "VYOMRIX DIGITAL"
 MODEL = "Angel"
 TAGLINE = "Your business, growing online every day."
 
+# ---------- command parsing ----------
+TYPE_KEYWORDS = [
+    ("seo", ["seo", "search engine", "rank", "google me aao"]),
+    ("video", ["image to video", "video banao", "video likho", "video"]),
+    ("reel",  ["reel", "reels"]),
+    ("ad",    ["google ad", "meta ad", "ads", "ad likho", "ad banao", "advertisement"]),
+    ("caption",["caption"]),
+    ("email", ["email", "mail"]),
+    ("whatsapp",["whatsapp"]),
+    ("report",["monthly report", "report"]),
+    ("landing",["landing page", "website page", "landing"]),
+    ("proposal",["proposal","quotation"]),
+    ("reply", ["reply","jawab"]),
+    ("content",["blog","article","guide","content"]),
+    ("calendar",["calendar","30 day plan"]),
+    ("review", ["review reply","thank"]),
+    ("gbp",   ["google business","google profile","gbp","google maps"]),
+]
+FILLER = {"likho","likh","banao","bana","bana","ke","liye","ka","ki","k","l","tum","mujhe","or","aur","a","an","the","for","me","ko","se","hai","hain","chahiye","kar","karo","karke","do","y","e","w","r","t","s","p","ek","mera","meri","hamara","hum","apna","apne","lo","lo","mein","koi","g","h","j",
+"seo","reel","video","ad","ads","caption","email","whatsapp","report","landing","page","website","blog","article","calendar","review","google","business","profile"}
+
+def parse_command(cmd: str):
+    raw = (cmd or "").strip()
+    if not raw:
+        return None, None
+    low = raw.lower()
+    detected = None
+    for t, kws in TYPE_KEYWORDS:
+        for kw in kws:
+            if kw in low:
+                detected = t
+                break
+        if detected:
+            break
+    # extract topic: remove type/filler words, keep meaningful words
+    words = re.findall(r"[A-Za-z0-9\u0900-\u097F]+", low)
+    topic_words = []
+    for w in words:
+        if w in FILLER:
+            continue
+        # skip other type words that are composition
+        if any(w == kw for kw in ["seo","reel","video","ads","ad"]):
+            continue
+        topic_words.append(w)
+    topic = " ".join(topic_words).strip()
+    # heuristics: title-case preserve original casing parts
+    if topic:
+        topic = " ".join(word.capitalize() if word.islower() else word for word in topic.split())
+    return detected, topic
+
+cmd_type, cmd_topic = parse_command(a.command)
+if cmd_type:
+    a.type = cmd_type
+if cmd_topic:
+    a.topic = cmd_topic
+if not a.topic.strip():
+    a.topic = "Vyomrix Digital agency"
+
+t = a.topic.strip()
+
+# ---------- LLM call (free API) ----------
+def llm_call(prompt: str) -> str:
+    mode = (a.llm or "off").strip().lower()
+    if mode in ("", "off", "none", "template", "false"):
+        return ""
+    try:
+        if mode == "groq":
+            key = os.environ.get("GROQ_API_KEY") or os.environ.get("GROQ_KEY") or ""
+            if not key:
+                return ""
+            url = "https://api.groq.com/openai/v1/chat/completions"
+            payload = {
+                "model": os.environ.get("GROQ_MODEL","llama-3.1-8b-instant"),
+                "messages": [{"role":"user","content": prompt}]
+            }
+            headers = {"Authorization": f"Bearer {key}", "Content-Type": "application/json"}
+        elif mode == "openai":
+            key = os.environ.get("OPENAI_API_KEY") or ""
+            if not key:
+                return ""
+            url = "https://api.openai.com/v1/chat/completions"
+            payload = {
+                "model": os.environ.get("OPENAI_MODEL","gpt-4o-mini"),
+                "messages": [{"role":"user","content": prompt}]
+            }
+            headers = {"Authorization": f"Bearer {key}", "Content-Type": "application/json"}
+        else:
+            # openai-compatible generic
+            key = os.environ.get("LLM_API_KEY") or os.environ.get("OPENAI_API_KEY") or os.environ.get("GROQ_API_KEY") or ""
+            base = os.environ.get("LLM_BASE_URL") or "https://api.openai.com/v1"
+            url = base.rstrip("/") + "/chat/completions"
+            if not key:
+                return ""
+            payload = {
+                "model": os.environ.get("LLM_MODEL","llama-3.1-8b-instant"),
+                "messages": [{"role":"user","content": prompt}]
+            }
+            headers = {"Authorization": f"Bearer {key}", "Content-Type": "application/json"}
+        data = json.dumps(payload).encode()
+        req = urllib.request.Request(url, data=data, headers=headers, method="POST")
+        with urllib.request.urlopen(req, timeout=20) as r:
+            body = r.read().decode()
+            j = json.loads(body)
+            return j["choices"][0]["message"]["content"].strip()
+    except Exception as e:
+        print(f"[llm error: {e} — template fallback]", file=sys.stderr)
+        return ""
+
+# ---------- templates ----------
 def caption():
     return (f"{t} — ab online bhi utna hi fresh jitna shop par.\n"
             f"Benefit: order ghar baithe, quality wahi jo shop par milti hai.\n"
@@ -30,10 +147,52 @@ def reel():
             f"Hashtags: #VyomrixDigital #ReelsIndia #LocalBusiness #GrowOnline")
 
 def seo():
-    return (f"Title: {t} — Best Options & Prices | {BRAND}\n"
-            f"Keywords: {t}, best {t}, {t} near me\n"
-            f"Headings: 1) Overview 2) Why choose us 3) Services 4) Prices 5) FAQ\n"
-            f"Intro outline (150 words): customer problem -> our solution -> proof -> CTA. No fake claims.")
+    # Full SEO plan template
+    low_t = t.lower()
+    return (
+    f"===== SEO PLAN — {t} — {BRAND} =====\n"
+    f"1) Meta Title (55-60 chars): {t} — Best Options & Prices | {BRAND}\n"
+    f"2) Meta Description (150-160 chars): {t} ki best options, honest prices aur fast service. "
+    f"Abhi {t} online order/book karein — trusted local brand, {TAGLINE}\n"
+    f"3) Keyword Cluster:\n"
+    f"   Primary: {t}, best {t}\n"
+    f"   Long-tail: best {t} near me, {t} price / cost, {t} online order, affordable {t} in your city\n"
+    f"   Local: {t} near me, {t} in [city], top rated {t}\n"
+    f"4) URL Structure: /{re.sub(r'[^a-z0-9]+','-',low_t).strip('-')}/  (short, clean, no filler words)\n"
+    f"5) Headings:\n"
+    f"   H1: {t} — Best Quality, Honest Prices\n"
+    f"   H2: {t} kyun choose karein (benefits — fast, quality, support)\n"
+    f"   H2: {t} ke types / options (comparison table)\n"
+    f"   H2: {t} ki price (range table, no fake numbers — client real rate)\n"
+    f"   H2: Real customer reviews (client ke real reviews, rating as-is)\n"
+    f"   H2: FAQ (neeche 5 sawal)\n"
+    f"   H3: {t} kaise order/book karein (3 steps) | Delivery options | Offer\n"
+    f"6) 150-word Intro (draft):\n"
+    f"   \"{t} chahiye bina jhanjhat ke? {BRAND} aapke liye laata hai best {t} — quality wahi jo customers pasand karte hain, "
+    f"price honest, service fast. Chahe aap nearby hain ya online order karna hai, yahan har step simple hai. "
+    f"Is page par aapko milenge options, prices, real reviews aur direct order link. Aaj hi DM ya CTA par click karke "
+    f"apna order/book confirm karein.\" (150 words approx, no fake claims — numbers client se)\n"
+    f"7) FAQ (5):\n"
+    f"   Q1: {t} ki best price kya hai? A: Rate table dekho, exact price confirm karke batein.\n"
+    f"   Q2: {t} online order ho sakta hai? A: Haan, DM/order link, delivery options.\n"
+    f"   Q3: Delivery kitne din me hogi? A: City-wise clear batayenge.\n"
+    f"   Q4: Quality guarantee hai? A: Real policy client se milegi.\n"
+    f"   Q5: How to contact? A: WhatsApp/call link, working hours.\n"
+    f"8) Internal Linking: service pages -> {t} page, /blog/{re.sub(r'[^a-z0-9]+','-',low_t).strip('-')}-guide/, /local/, /prices/ pages\n"
+    f"9) Google Business Profile Checklist:\n"
+    f"   [ ] Profile claim + verified, category correct\n"
+    f"   [ ] Photos: shop/product 10+ real photos, logo + cover\n"
+    f"   [ ] Timings, phone, WhatsApp, address correct\n"
+    f"   [ ] Har hafte 1 post + har review ka 24h me reply\n"
+    f"   [ ] Q&A section up to date\n"
+    f"10) 30-Day SEO Checklist:\n"
+    f"    Week 1: On-page (title/meta/H1-H3/intro/FAQ/schema) + GBP setup\n"
+    f"    Week 2: 2 blogs + 4 Reels (sirf {t} keywords) + internal links\n"
+    f"    Week 3: Review request flow + local citations + backlink outreach (real)\n"
+    f"    Week 4: GA4 + Search Console check, rank tracking, report to client\n"
+    f"    Monthly Report: impressions, clicks, calls, enquiries (real data only)\n"
+    f"Note: Numbers/rankings sirf real client data se — model khali numbers nahi bharega. Approve karke use karo. — {BRAND}"
+    )
 
 def ad():
     return (f"Google Ads — Headlines: '{t} | Best Quality' | 'Order Today' | 'Trusted Local Brand'\n"
@@ -99,7 +258,6 @@ def gbp():
             f"Offer + timing + CTA: 'Abhi call karo'. Photo: real shop/product ki.\n"
             f"Har hafte 1 post, har review ka reply 24 ghante me.")
 
-
 def video():
     return (f"Hook (0-3s): '{t} — ye try kiya aapne?' close-up\n"
             f"Shot list (3 scenes, 9:16): 1) Mixing 2) Baking 3) Packing\n"
@@ -119,6 +277,15 @@ handlers = {"caption": caption, "reel": reel, "seo": seo, "ad": ad, "email": ema
             "proposal": proposal, "reply": reply, "content": content,
             "calendar": calendar, "review": review, "gbp": gbp, "video": video}
 
+# If --llm is on and key present -> real AI text, else template fallback
+llm_text = ""
+if (a.llm or "").strip().lower() not in ("", "off", "none", "template", "false"):
+    prompt = f"VYOMRIX DIGITAL ke Angel assistant ho. Topic: {t}. Type: {a.type}.\nWrite full ready-to-use draft. No fake claims, no fake numbers. User will approve."
+    llm_text = llm_call(prompt)
+
 print(f"--- Angel draft ({a.type}) — {BRAND} ---")
-print(handlers[a.type]())
+if llm_text:
+    print(llm_text)
+else:
+    print(handlers[a.type]())
 print(f"--- Draft by Angel hai, approve karke use karo. {TAGLINE} ---")
