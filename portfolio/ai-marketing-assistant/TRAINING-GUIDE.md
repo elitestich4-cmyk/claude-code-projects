@@ -1,6 +1,6 @@
 # Training Guide — Angel (VYOMRIX DIGITAL model, free Colab path)
 
-**Model:** Angel | **Agency:** VYOMRIX DIGITAL | **Base:** Qwen/Qwen2.5-1.5B-Instruct | **Adapter:** angel-vyomrix-adapter
+**Model:** Angel | **Agency:** VYOMRIX DIGITAL | **Base:** Qwen/Qwen2.5-Coder-1.5B-Instruct | **Adapter:** angel-vyomrix-fast-adapter
 **Unique angle:** "Chota budget, bada growth — Angel se Reel + Ads ready" — local shops/cafes/coaching ke liye low-budget Starter flow.
 
 ## Starter flow (kaam kaise kare)
@@ -18,17 +18,17 @@
 ## Step 2: Cells top-to-bottom chalao
 1. **Cell 1 (setup):** `!pip install ...` chalao.
 2. **Cell 2 (HuggingFace login):** `notebook_login()` chalao. 401/403 aaye to https://huggingface.co/settings/tokens se read token banao.
-3. **Cell 3 (data):** GitHub se `data/training-example.jsonl` download hoga. `rows: 30` dikhna chahiye (Reel + Ads heavy).
-4. **Cell 4 (model load):** `Qwen/Qwen2.5-1.5B-Instruct` 4-bit me load hoga. `Angel base loaded:` aana chahiye.
+3. **Cell 3 (data):** GitHub se `data/training-example.jsonl` download hoga. `rows: 45` dikhna chahiye (Reel + Ads heavy).
+4. **Cell 4 (model load):** `Qwen/Qwen2.5-Coder-1.5B-Instruct` 4-bit me load hoga. `Angel base loaded:` aana chahiye.
 5. **Cell 5 (LoRA train):** LoRA r=16, alpha=32, ~40 steps. 10–20 minute lagege.
 6. **Cell 6 (test):** 3 Angel prompts — Reel caption, Meta Ad, monthly report. Output padho.
 
 ## Step 3: Adapter save karo
-1. **Cell 7 chalao:** Adapter `./angel-vyomrix-adapter` me save hoga.
+1. **Cell 7 chalao:** Adapter `./angel-vyomrix-fast-adapter` me save hoga.
 2. Colab files ephemeral hain — turant download karo:
    - Files panel se folder download karo
-   - Ya: `!zip -r angel-vyomrix-adapter.zip angel-vyomrix-adapter` fir zip download karo
-3. GitHub upload: `portfolio/ai-marketing-assistant/angel-vyomrix-adapter/` me daalo.
+   - Ya: `!zip -r angel-vyomrix-fast-adapter.zip angel-vyomrix-fast-adapter` fir zip download karo
+3. GitHub upload: `portfolio/ai-marketing-assistant/angel-vyomrix-fast-adapter/` me daalo.
 
 ## Step 4: Apna style daalo (real training)
 1. Format: `{"instruction": "...", "output": "..."}`

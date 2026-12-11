@@ -27,17 +27,17 @@ python3 scripts/generate.py --topic "price enquiry" --type reply
 ```
 
 ## Folder
-- `ANGEL-MODEL.md` — Angel model card: base Qwen2.5-1.5B-Instruct, unique angle, 15 services, Starter flow
+- `ANGEL-MODEL.md` — Angel model card: base Qwen2.5-Coder-1.5B-Instruct, unique angle, 15 services, Starter flow
 - `VYOMRIX-MODEL.md` — purana naam, ab Angel hi official hai (yeh pointer file hai)
 - `BRANDING.md` — VYOMRIX DIGITAL branding + Starter positioning
-- `data/training-example.jsonl` — training data (30 examples, Reel + Ads heavy, Angel/VYOMRIX)
+- `data/training-example.jsonl` — training data (45 examples, Reel + Ads heavy, Angel/VYOMRIX)
 - `prompt-templates.md` — har service ke prompt templates
 - `scripts/generate.py` — bina API ke aaj chalne wala generator
-- `TRAINING-GUIDE.md` — Colab T4 step-by-step (Angel adapter: angel-vyomrix-adapter)
-- `train.ipynb` — Colab notebook (Qwen2.5-1.5B-Instruct + LoRA)
+- `TRAINING-GUIDE.md` — Colab T4 step-by-step (Angel adapter: angel-vyomrix-fast-adapter)
+- `train.ipynb` — Colab notebook (Qwen2.5-Coder-1.5B-Instruct + LoRA)
 - `TRIAL-DEMO.md` — free trial demo (bakery, Reel + caption + Ad)
 - `CLIENT-PITCH.md` — client proposal template
 - `DAILY-WORK.md` — roz ka workflow
 
 ## Demo data note (honest)
-`data/training-example.jsonl` me 30 demo examples hain (Reel + Ads heavy). Yeh real client style nahi hai — real captions/posts/ads daaloge to model tumhara style pakdega. Model post nahi karega, ad run nahi karega, results guarantee nahi karega. Draft banayega, tum approve karoge.
+`data/training-example.jsonl` me 45 demo examples hain (Reel + Ads heavy). Yeh real client style nahi hai — real captions/posts/ads daaloge to model tumhara style pakdega. Model post nahi karega, ad run nahi karega, results guarantee nahi karega. Draft banayega, tum approve karoge.

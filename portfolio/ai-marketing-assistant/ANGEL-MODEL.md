@@ -1,6 +1,7 @@
 # Angel — VYOMRIX DIGITAL Model Card
 
 **Official model name: Angel**
+**Version: Angel v2 — fast + coding + marketing** (naya fast coding AI add ho gaya hai, marketing kaam pehle jaisa hi hai)
 **Agency: VYOMRIX DIGITAL**
 Agency ka brand hamesha sirf VYOMRIX DIGITAL rahega, koi personal naam nahi. Model ka apna naam Angel hai, agency ka nahi.
 
@@ -20,9 +21,9 @@ VYOMRIX DIGITAL ka focus yahi hai: chota budget dene wale local businesses — l
 Reel + Ads hi VYOMRIX DIGITAL ka pehla product hai: local shop/cafe/coaching ko bina bade budget ke online customers laane ka starter. SEO, content, reporting aur baaki services iske baad same Angel flow se aate hain.
 
 ## Base model
-- **Base:** `Qwen/Qwen2.5-1.5B-Instruct` (Hugging Face)
+- **Base:** `Qwen/Qwen2.5-Coder-1.5B-Instruct` (Hugging Face)
 - **Technique:** LoRA fine-tune (peft, 4-bit quantization for free GPU)
-- **Adapter name:** `angel-vyomrix-adapter`
+- **Adapter name:** `angel-vyomrix-fast-adapter`
 - **Training hardware:** Google Colab free T4 GPU (16 GB VRAM)
 - **Data:** `data/training-example.jsonl` — 30 demo examples, Angel/Vyomrix branding, Reel + Ads heavy (Reel + Ads examples sabse zyada, baaki 13 services cover)
 
@@ -65,6 +66,32 @@ Angel script banayega -> Hailuo se video banega -> client ko delivery (approve k
 Full guide: `VIDEO-GUIDE.md`
 
 
+
+## Angel v2 — Fast Coding AI (naya)
+
+Angel ab marketing ke saath **fast coding** bhi karta hai. Base model badal diya hai taaki ek hi chhota model dono kaam jaldi kare.
+
+**Base model kyun: `Qwen/Qwen2.5-Coder-1.5B-Instruct`**
+- **Fast:** 1.5B size, 4-bit quantization me free Colab T4 (16 GB) par jaldi load/train hota hai. Bade 7B+ model free me slow honge.
+- **Coding-focused:** Ye Qwen ka code-specialist base hai (HTML, Python, JavaScript, CSS, JSON-LD jaise kaam iske liye bane hain), isliye wahi 1.5B size me aam chat model se better code draft deta hai.
+- **Marketing bhi chalega:** Instruction format same rakha hai, marketing examples (Reel/Ads/SEO) training data me pehle jaise hi hain — coding examples add kiye hain, marketing hataya nahi hai.
+- **Free:** Hugging Face par public hai, Colab T4 free tier par LoRA fine-tune ho jata hai. Adapter naam: `angel-vyomrix-fast-adapter`.
+
+**Angel v2 se kya banega (code draft):** bakery/coaching landing page HTML, hero/product-card/contact-form sections, chhota Python script (CSV leads count, slug/SEO helper), JS mobile menu / FAQ accordion / countdown / WhatsApp form, CSS responsive grid, SEO JSON-LD schema.
+
+**Abhi bina GPU/API ke chalao:**
+```bash
+python3 scripts/generate.py --topic "bakery landing page HTML code" --type code
+python3 scripts/generate.py --command "landing page code banao bakery ke liye"
+python3 scripts/generate.py --topic "bakery in Lucknow" --type reel   # marketing pehle jaisa
+```
+`--llm groq` / `--llm openai` flag lagao to real AI se code banega (API key env me honi chahiye), bina key ke template code fallback aayega.
+
+**Colab T4 steps (summary, poora guide: `TRAINING-GUIDE.md` + `CODING-GUIDE.md`):** Colab kholo > Runtime > T4 GPU > `train.ipynb` cells top-to-bottom > data GitHub se auto-download (45 rows) > 40 steps LoRA train > 2 coding + 2 marketing test prompts chalenge > adapter `angel-vyomrix-fast-adapter` turant Drive me upload karo.
+
+> Honest limit: Ye chhota free model hai, bada Claude/GPT jaisa nahi. Code draft dega — **human review zaroori hai**, bina check kiye live site par mat lagao. Poori detail: `CODING-GUIDE.md`.
+
+
 ## Limits (yeh Angel nahi karega)
 - Post ya send nahi karega — har draft human approval ke baad jayega.
 - Ad account me khud paisa nahi lagayega — ads run karna tumhara kaam hai.
@@ -79,13 +106,13 @@ python3 scripts/generate.py --topic "bakery in Lucknow" --type reel
 python3 scripts/generate.py --topic "coaching leads" --type ad
 python3 scripts/generate.py --topic "monthly performance" --type report
 ```
-Types: caption, reel, seo, ad, email, whatsapp, report, landing, proposal, reply, content, calendar, review, gbp
+Types: caption, reel, seo, ad, email, whatsapp, report, landing, proposal, reply, content, calendar, review, gbp, video, code
 
-Fine-tune ke liye: `train.ipynb` Colab me (step-by-step: `TRAINING-GUIDE.md`). Adapter save naam: `angel-vyomrix-adapter`.
+Fine-tune ke liye: `train.ipynb` Colab me (step-by-step: `TRAINING-GUIDE.md`). Adapter save naam: `angel-vyomrix-fast-adapter`.
 
 ## Files
-- `train.ipynb` — Colab fine-tune notebook (Qwen2.5-1.5B-Instruct + LoRA)
-- `data/training-example.jsonl` — 30 Angel/Vyomrix training examples (Reel + Ads heavy)
+- `train.ipynb` — Colab fine-tune notebook (Qwen2.5-Coder-1.5B-Instruct + LoRA, Angel v2 fast)
+- `data/training-example.jsonl` — 45 Angel/Vyomrix training examples (30 marketing Reel+Ads heavy + 15 coding)
 - `scripts/generate.py` — bina API ke draft generator
 - `TRAINING-GUIDE.md` — Colab T4 step-by-step
 - `BRANDING.md` — VYOMRIX DIGITAL branding + Starter positioning
