@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Vyomrix Digital template generator — works today without API key.
-Draft banata hai, tum approve karo. Final fine-tune ke liye train.ipynb dekho.
+"""Angel (VYOMRIX DIGITAL) template generator — works today without API key.
+Angel draft banata hai, tum approve karo. Fine-tune ke liye train.ipynb dekho. Base: Qwen/Qwen2.5-1.5B-Instruct, adapter angel-vyomrix-adapter.
 """
 import argparse
 
@@ -12,7 +12,8 @@ p.add_argument("--type", default="caption", choices=[
 ], help="draft type")
 a = p.parse_args()
 t = a.topic.strip()
-BRAND = "Vyomrix Digital"
+BRAND = "VYOMRIX DIGITAL"
+MODEL = "Angel"
 TAGLINE = "Your business, growing online every day."
 
 def caption():
@@ -103,6 +104,6 @@ handlers = {"caption": caption, "reel": reel, "seo": seo, "ad": ad, "email": ema
             "proposal": proposal, "reply": reply, "content": content,
             "calendar": calendar, "review": review, "gbp": gbp}
 
-print(f"--- {BRAND} draft ({a.type}) ---")
+print(f"--- Angel draft ({a.type}) — {BRAND} ---")
 print(handlers[a.type]())
-print(f"--- Draft hai, approve karke use karo. {TAGLINE} ---")
+print(f"--- Draft by Angel hai, approve karke use karo. {TAGLINE} ---")

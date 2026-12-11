@@ -1,11 +1,20 @@
-# Vyomrix Digital
+# VYOMRIX DIGITAL (model: Angel)
 
 Tagline: Your business, growing online every day.
 
-Agency: Vyomrix Digital — complete digital marketing + software development for local and growing brands.
-Website: Vyomrix Digital landing page (15 services).
+Agency: VYOMRIX DIGITAL — complete digital marketing + software development for local and growing brands.
+Website: VYOMRIX DIGITAL landing page (15 services).
 
-## Complete services (website ke hisab se)
+## Unique angle — Starter focus
+**"Chota budget, bada growth — Angel se Reel + Ads ready"**
+
+Chota budget dene wale local businesses — local shops, cafes, coaching — apne liye Reel banwa sake aur Ads run karwa sake, aur Angel model woh kaam karke de.
+
+**Low-budget Starter flow:** Client details dega → Angel Reel script + caption + ad copy banayega → tum approve karke post/ads run karoge.
+
+**Starter entry price:** Placeholder — `Rs [final price user dega]`. Website packages (Starter / Growth / Scale) ke alawa ye chota-budget entry price final tum likhoge.
+
+## Complete services (website ke hisab se, Reel + Ads pehla product)
 1. SEO (on-page, off-page, technical)
 2. Local SEO + Google Business Profile
 3. Google Ads / PPC
@@ -28,4 +37,4 @@ retail & e-commerce, salons & fitness, hospitality & travel, local shops & servi
 
 ## Brand voice
 Clear, confident, result-focused. English for client-facing copy, Hinglish only when client prefers.
-No fake results, no invented metrics, no guaranteed rankings. Every draft goes to human approval before posting or sending.
+No fake results, no invented metrics, no guaranteed rankings. Every draft goes to human approval before posting, sending or running ads.

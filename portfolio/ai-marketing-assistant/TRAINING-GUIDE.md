@@ -1,28 +1,39 @@
-# Training Guide — Vyomrix Digital model (Free, Beginner Path)
+# Training Guide — Angel (VYOMRIX DIGITAL model, free Colab path)
 
-## Honest scope
-Complete marketing = 15 services, ek chhota model sab ka draft banayega, tum approve karoge.
-Big AI from zero nahi banega — ready small model ko Vyomrix examples se fine-tune karenge.
+**Model:** Angel | **Agency:** VYOMRIX DIGITAL | **Base:** Qwen/Qwen2.5-1.5B-Instruct | **Adapter:** angel-vyomrix-adapter
+**Unique angle:** "Chota budget, bada growth — Angel se Reel + Ads ready" — local shops/cafes/coaching ke liye low-budget Starter flow.
 
-## Step 1: Data
-Format har line me:
-{"instruction":"...", "output":"..."}
+## Starter flow (kaam kaise kare)
+1. Client details deta hai — business, city, offer.
+2. Angel Reel script + caption + ad copy banayega (Reel + Ads training me heavy weight).
+3. Tum approve karke Reel post aur Ads run karoge. Angel khud post/ad run nahi karega.
+4. **Starter entry price:** Placeholder — `Rs [final price user dega]`. Final tum likhoge.
 
-Example (Vyomrix Digital):
-{"instruction":"Write a Reel caption for a bakery client in Hinglish, brand Vyomrix Digital","output":"Subah-subah fresh bakes ki khushboo... Aaj ka special try kiya? Vyomrix Digital — Your business, growing online every day. CTA: Order karo. #VyomrixDigital"}
-
-`data/training-example.jsonl` me demo examples hain (15 services cover). Real 20-50 examples daaloge to style pakdega.
-
-## Step 2: Template version abhi chalao
-`python3 scripts/generate.py --topic "your client topic" --type reel`
-Types: caption, reel, seo, ad, email, whatsapp, report, landing, proposal, reply, content, calendar
-
-## Step 3: Fine-tune small model (Colab, free)
+## Step 1: Notebook kholo
 1. Colab kholo: https://colab.research.google.com/github/elitestich4-cmyk/claude-code-projects/blob/main/portfolio/ai-marketing-assistant/train.ipynb
-2. Runtime > T4 GPU select karo
-3. Cells top-to-bottom chalao, HuggingFace login karo
-4. Adapter save: `./vyomrix-digital-adapter` (Colab files ephemeral hain — Drive/GitHub me upload karo)
-5. 10 prompts test karo, template version se compare karo
+2. Upar menu: **Runtime > Change runtime type**
+3. Hardware accelerator: **T4 GPU** select karo > Save
+4. **GPU check:** Pehla cell chalao — `GPU available: True` aur `Tesla T4` dikhna chahiye.
 
-## Step 4: Real work me use
-Draft -> edit -> approve -> post/send -> track (views, enquiries, sales) -> har mahine report me numbers likho.
+## Step 2: Cells top-to-bottom chalao
+1. **Cell 1 (setup):** `!pip install ...` chalao.
+2. **Cell 2 (HuggingFace login):** `notebook_login()` chalao. 401/403 aaye to https://huggingface.co/settings/tokens se read token banao.
+3. **Cell 3 (data):** GitHub se `data/training-example.jsonl` download hoga. `rows: 30` dikhna chahiye (Reel + Ads heavy).
+4. **Cell 4 (model load):** `Qwen/Qwen2.5-1.5B-Instruct` 4-bit me load hoga. `Angel base loaded:` aana chahiye.
+5. **Cell 5 (LoRA train):** LoRA r=16, alpha=32, ~40 steps. 10–20 minute lagege.
+6. **Cell 6 (test):** 3 Angel prompts — Reel caption, Meta Ad, monthly report. Output padho.
+
+## Step 3: Adapter save karo
+1. **Cell 7 chalao:** Adapter `./angel-vyomrix-adapter` me save hoga.
+2. Colab files ephemeral hain — turant download karo:
+   - Files panel se folder download karo
+   - Ya: `!zip -r angel-vyomrix-adapter.zip angel-vyomrix-adapter` fir zip download karo
+3. GitHub upload: `portfolio/ai-marketing-assistant/angel-vyomrix-adapter/` me daalo.
+
+## Step 4: Apna style daalo (real training)
+1. Format: `{"instruction": "...", "output": "..."}`
+2. Apne 20–50 real Reel scripts / ad copies ko is format me likho. Instruction me: "You are Angel, VYOMRIX DIGITAL assistant. ..." rakho.
+3. Upload karke Cell 4–7 dobara chalao. Tabhi Angel tumhara style pakdega.
+
+## Step 5: Roz ka kaam
+Client details → Angel draft → tum approve karo → post / ads run karo → track karo.
