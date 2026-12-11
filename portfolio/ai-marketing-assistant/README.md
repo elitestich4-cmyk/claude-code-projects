@@ -1,36 +1,38 @@
-# AI Marketing Assistant — Complete Digital Marketing System
+# Vyomrix Digital — AI Marketing Assistant
 
-One project covering complete digital marketing for a small business like Super Amal.
+Vyomrix Digital agency ke liye AI model: website ki saari 15 services ka kaam AI ki help se —
+captions, Reel scripts, SEO content, ad copies, email/WhatsApp messages, branding copy,
+website content, client proposals, monthly reports aur customer replies.
 
-## Modules
-1. Content: captions, reels scripts, post ideas
-2. SEO: keywords, blog outlines, product descriptions
-3. Social calendar: 30-day plan, hooks, CTAs
-4. Customer replies: shop enquiries, WhatsApp/DM templates
-5. Analytics: weekly tracker, what to post next
-
-## How "training" works here (realistic)
-We do NOT train a giant model from scratch. We use a ready model + your examples:
-- Tiny data: your best captions, ads, replies (20-50 examples)
-- Fine-tune small model OR use prompt templates with your brand voice
-- Test on laptop / free Colab, save code here for portfolio
+## Model kya karta hai (15 services)
+SEO, Local SEO + Google Business Profile, Google Ads, Meta Ads, Social Media, Reels/Video,
+Content & Copywriting, Email Marketing, WhatsApp/CRM, Influencer Marketing, Branding,
+Web/Software content, Analytics & Reporting, Review Management, Landing Pages/CRO.
 
 ## Run it now (no API key)
 ```bash
-python3 scripts/generate.py --topic "fresh dough" --type caption
-python3 scripts/generate.py --topic "tea time biscuits" --type reel
-python3 scripts/generate.py --topic "Super Amal biscuits" --type seo
+python3 scripts/generate.py --topic "bakery in your city" --type caption
+python3 scripts/generate.py --topic "bakery in your city" --type reel
+python3 scripts/generate.py --topic "best bakery near me" --type seo
+python3 scripts/generate.py --topic "leads for coaching institute" --type ad
+python3 scripts/generate.py --topic " Diwali offer" --type email
+python3 scripts/generate.py --topic "monthly performance summary" --type report
+python3 scripts/generate.py --topic "new landing page for real estate" --type landing
+python3 scripts/generate.py --topic "price enquiry" --type reply
 ```
 
 ## Folder
-- `data/training-example.jsonl` — format for your real data
-- `prompt-templates.md` — Hinglish/English brand templates
-- `scripts/generate.py` — works today, upgrade to API later
+- `VYOMRIX-MODEL.md` — model card: scope, limits, kaise use karein
+- `BRANDING.md` — Vyomrix Digital branding + 15 services
+- `data/training-example.jsonl` — training data format (demo examples, honest note neeche)
+- `prompt-templates.md` — har service ke prompt templates
+- `scripts/generate.py` — bina API ke aaj chalne wala generator
 - `TRAINING-GUIDE.md` — Colab fine-tune steps
+- `train.ipynb` — Colab notebook (demo data se fine-tune)
+- `CLIENT-PITCH.md` — client proposal template
+- `DAILY-WORK.md` — roz ka workflow
 
-## Next: add your data
-Paste 20-50 of YOUR captions/posts/ads into data/. That is the training data.
-
-## Demo data note
-`data/training-example.jsonl` me 30 demo examples hain (Super Amal style) taaki kaam shuru ho sake.
-Yeh tumhara real data nahi hai — real captions daaloge to model behtar hoga. Seedha Colab me `train.ipynb` run karo.
+## Demo data note (honest)
+`data/training-example.jsonl` me demo examples hain taaki workflow shuru ho sake.
+Yeh real client style nahi hai — real captions/posts/ads daaloge to model tumhara style pakdega.
+Model post nahi karega, paise nahi lega, results guarantee nahi karega. Draft banayega, tum approve karoge.

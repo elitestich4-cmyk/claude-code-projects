@@ -1,24 +1,28 @@
-# Training Guide — Free, Beginner Path
+# Training Guide — Vyomrix Digital model (Free, Beginner Path)
 
 ## Honest scope
-Complete marketing = 5 small tools, not 1 magic model. Building big AI from zero needs GPU + lakhs of data. This project teaches real fine-tuning.
+Complete marketing = 15 services, ek chhota model sab ka draft banayega, tum approve karoge.
+Big AI from zero nahi banega — ready small model ko Vyomrix examples se fine-tune karenge.
 
 ## Step 1: Data
-Create examples like:
-{"instruction":"Write a Reel caption for fresh dough in Hinglish","output":"Yeh dough 4 baje subah ban gaya hai. Mixing = taste ka first step. Fresh dough, daily. Super Amal. #MadeFreshDaily"}
+Format har line me:
+{"instruction":"...", "output":"..."}
 
-Collect 20-50 from your own posts. 10 weak + 10 strong is enough to start.
+Example (Vyomrix Digital):
+{"instruction":"Write a Reel caption for a bakery client in Hinglish, brand Vyomrix Digital","output":"Subah-subah fresh bakes ki khushboo... Aaj ka special try kiya? Vyomrix Digital — Your business, growing online every day. CTA: Order karo. #VyomrixDigital"}
 
-## Step 2: Run template version now
-`python3 scripts/generate.py --topic "your topic" --type caption`
-This proves the workflow before spending on training.
+`data/training-example.jsonl` me demo examples hain (15 services cover). Real 20-50 examples daaloge to style pakdega.
+
+## Step 2: Template version abhi chalao
+`python3 scripts/generate.py --topic "your client topic" --type reel`
+Types: caption, reel, seo, ad, email, whatsapp, report, landing, proposal, reply, content, calendar
 
 ## Step 3: Fine-tune small model (Colab, free)
-1. Open Google Colab, runtime > T4 GPU
-2. Load a small model e.g. Qwen2.5-0.5B / Llama-3.2-1B via Hugging Face
-3. Upload your jsonl
-4. Run LoRA fine-tune 50-100 steps
-5. Save adapter, test 10 prompts, compare to template version
+1. Colab kholo: https://colab.research.google.com/github/elitestich4-cmyk/claude-code-projects/blob/main/portfolio/ai-marketing-assistant/train.ipynb
+2. Runtime > T4 GPU select karo
+3. Cells top-to-bottom chalao, HuggingFace login karo
+4. Adapter save: `./vyomrix-digital-adapter` (Colab files ephemeral hain — Drive/GitHub me upload karo)
+5. 10 prompts test karo, template version se compare karo
 
-## Step 4: Use in real work
-Generate captions -> edit in Hinglish -> post -> track enquiries in tracking-sheet.md
+## Step 4: Real work me use
+Draft -> edit -> approve -> post/send -> track (views, enquiries, sales) -> har mahine report me numbers likho.
