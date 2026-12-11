@@ -92,6 +92,20 @@ python3 scripts/generate.py --topic "bakery in Lucknow" --type reel   # marketin
 > Honest limit: Ye chhota free model hai, bada Claude/GPT jaisa nahi. Code draft dega — **human review zaroori hai**, bina check kiye live site par mat lagao. Poori detail: `CODING-GUIDE.md`.
 
 
+
+## Talk System — customer baat karke kaam karwayega
+
+Angel ab **baat karke** bhi kaam karta hai. Customer Hinglish/English me likhega, Angel intent samjhega aur usi type ka draft dega:
+
+- **CLI Talk:** `python3 scripts/talk.py` — loop chat, commands `help` / `demo` / `exit`. Intents: reel/caption, SEO, code, ad, whatsapp/reply, price/package, demo booking. Draft `scripts/generate.py` logic se aata hai. `--llm groq` lagao to real AI ki koshish, bina key ke template fallback.
+- **Web Talk Demo:** `angel-talk-demo.html` — website me embed karne layak chat widget, bina server ke browser JS se demo jawab. Browser support kare to mic/voice button, warna text se chalega. Koi jaruri dependency nahi.
+- **Training:** `data/training-example.jsonl` me talk QA examples bhi hain (customer price pucche → jawab, reel banao → draft, code banao → code draft).
+- **Wapzen se fark:** ye website/CLI talk hai, WhatsApp connected nahi. Wapzen WhatsApp number connect karke 24/7 jawab deta hai — dono alag, dono ek saath chal sakte hain.
+- Poora guide: `TALK-GUIDE.md`.
+
+> Honest limit: Talk abhi template fallback demo hai — ajeeb sawal par examples dega. Real smart jawab ke liye Colab fine-tune adapter ya API key (env me) lagegi. Angel booking/payment/deploy khud nahi karta, draft dekar tumhe approve karwana hota hai.
+
+
 ## Limits (yeh Angel nahi karega)
 - Post ya send nahi karega — har draft human approval ke baad jayega.
 - Ad account me khud paisa nahi lagayega — ads run karna tumhara kaam hai.

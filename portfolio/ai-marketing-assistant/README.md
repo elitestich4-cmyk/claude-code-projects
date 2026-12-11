@@ -30,7 +30,7 @@ python3 scripts/generate.py --topic "price enquiry" --type reply
 - `ANGEL-MODEL.md` — Angel model card: base Qwen2.5-Coder-1.5B-Instruct, unique angle, 15 services, Starter flow
 - `VYOMRIX-MODEL.md` — purana naam, ab Angel hi official hai (yeh pointer file hai)
 - `BRANDING.md` — VYOMRIX DIGITAL branding + Starter positioning
-- `data/training-example.jsonl` — training data (45 examples, Reel + Ads heavy, Angel/VYOMRIX)
+- `data/training-example.jsonl` — training data (57 examples, Reel + Ads heavy, Angel/VYOMRIX)
 - `prompt-templates.md` — har service ke prompt templates
 - `scripts/generate.py` — bina API ke aaj chalne wala generator
 - `TRAINING-GUIDE.md` — Colab T4 step-by-step (Angel adapter: angel-vyomrix-fast-adapter)
@@ -40,4 +40,9 @@ python3 scripts/generate.py --topic "price enquiry" --type reply
 - `DAILY-WORK.md` — roz ka workflow
 
 ## Demo data note (honest)
-`data/training-example.jsonl` me 45 demo examples hain (Reel + Ads heavy). Yeh real client style nahi hai — real captions/posts/ads daaloge to model tumhara style pakdega. Model post nahi karega, ad run nahi karega, results guarantee nahi karega. Draft banayega, tum approve karoge.
+`data/training-example.jsonl` me 57 demo examples hain (Reel + Ads heavy). Yeh real client style nahi hai — real captions/posts/ads daaloge to model tumhara style pakdega. Model post nahi karega, ad run nahi karega, results guarantee nahi karega. Draft banayega, tum approve karoge.
+
+## Talk System
+- `scripts/talk.py` — customer chat mode (CLI): likho, Angel intent samajhega, draft dega (`help`/`demo`/`exit` commands)
+- `angel-talk-demo.html` — website embed chat demo (browser me hi, voice button supported browser me)
+- `TALK-GUIDE.md` — talk guide, embed steps, Wapzen se fark, honest limits
