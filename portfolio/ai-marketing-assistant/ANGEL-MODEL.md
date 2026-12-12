@@ -111,6 +111,14 @@ Angel ab **baat karke** bhi kaam karta hai. Customer Hinglish/English me likhega
 
 Angel automation `scripts/automation.py` se chalta hai: ek command me caption, reel script, SEO tip/keyword, mini calendar (`--days`, default 5), WhatsApp reply draft aur ad line — sab `generate.py` logic reuse karke. Bina API key template fallback; `--llm groq/openai` se real AI ki koshish, fail ho to fallback. Roz khud chalane ke liye cron/GitHub Actions setup chahiye — poora guide aur honest limits: `AUTOMATION-GUIDE.md`.
 
+## Lead Finder - local business WhatsApp leads
+
+Angel ab local businesses dhundhne me bhi madad karta hai: `scripts/find_leads.py` raw leads (naam, category, area/city, public phone, rating, Google Maps link, website) se clean prospect sheet banata hai - CSV + Markdown, `wa.me` link sirf public phone ho tab, har lead ke liye personalized Hinglish outreach draft, aur `status` column (`new/approved/sent/replied/no`).
+
+- **website_status / offer_type:** Listing me website link mila to `has_website` + `offer_type=reel-seo` (reel/SEO/ad offer). Listing me website link nahi mila to `no_website_found_in_listing` + `offer_type=website` (kam price website offer + free trial reel/ad demo; price placeholder tum bharoge, script rakam invent nahi karta). `no_website_found_in_listing` pakka claim nahi hai ki website hai hi nahi - listing adhoori ho sakti hai. Bina website-link wale leads sheet me pehle aate hain, inko pehle approach karna sahi rahega.
+- **Asal list ke liye city + niche tum doge** (jaise cafe in Kanpur, coaching in Indore). Test sample `bakery in Lucknow` ke 5 real leads hai, DEMO nahi.
+- Poora flow, commands aur safety limits: `LEAD-FINDER-GUIDE.md`. Script khud WhatsApp nahi bhejta - har draft tum approve karke khud apne WhatsApp se bhejoge, sirf public business numbers par, bulk spam nahi, mana karne wale ko dobara nahi.
+
 ## Limits (yeh Angel nahi karega)
 - Post ya send nahi karega — har draft human approval ke baad jayega.
 - Ad account me khud paisa nahi lagayega — ads run karna tumhara kaam hai.
