@@ -106,6 +106,11 @@ Angel ab **baat karke** bhi kaam karta hai. Customer Hinglish/English me likhega
 > Honest limit: Talk abhi template fallback demo hai — ajeeb sawal par examples dega. Real smart jawab ke liye Colab fine-tune adapter ya API key (env me) lagegi. Angel booking/payment/deploy khud nahi karta, draft dekar tumhe approve karwana hota hai.
 
 
+
+## Automation — ek command, poora din ka plan
+
+Angel automation `scripts/automation.py` se chalta hai: ek command me caption, reel script, SEO tip/keyword, mini calendar (`--days`, default 5), WhatsApp reply draft aur ad line — sab `generate.py` logic reuse karke. Bina API key template fallback; `--llm groq/openai` se real AI ki koshish, fail ho to fallback. Roz khud chalane ke liye cron/GitHub Actions setup chahiye — poora guide aur honest limits: `AUTOMATION-GUIDE.md`.
+
 ## Limits (yeh Angel nahi karega)
 - Post ya send nahi karega — har draft human approval ke baad jayega.
 - Ad account me khud paisa nahi lagayega — ads run karna tumhara kaam hai.
